@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://kingprovidence.com/sitemap.xml",
+    sitemap: "https://www.kingprovidence.com/sitemap.xml",
+    host: "https://www.kingprovidence.com",
   };
 }

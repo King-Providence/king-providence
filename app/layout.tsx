@@ -1,6 +1,11 @@
+
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kingprovidence.com"),
+  metadataBase: new URL("https://www.kingprovidence.com"),
 
   title: "King Providence | Digital Builder & Developer",
 
@@ -40,7 +45,7 @@ export const metadata: Metadata = {
     title: "King Providence | Build Systems That Work",
     description:
       "Building useful digital experiences, websites and systems that solve real problems.",
-    url: "https://kingprovidence.com",
+    url: "https://www.kingprovidence.com",
     siteName: "King Providence",
     type: "website",
   },
@@ -51,13 +56,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="antialiased">{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
